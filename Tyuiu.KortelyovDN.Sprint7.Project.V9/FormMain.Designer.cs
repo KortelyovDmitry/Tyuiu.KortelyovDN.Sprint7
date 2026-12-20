@@ -30,13 +30,20 @@
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             buttonSpravka_KDN = new Button();
             buttonOpen_KDN = new Button();
             groupBox1 = new GroupBox();
-            buttonGraphic_KDN = new Button();
             buttonSave_KDN = new Button();
+            buttonGraphic_KDN = new Button();
             imageList1 = new ImageList(components);
             groupBox2 = new GroupBox();
+            buttonData_KDN = new Button();
+            textBoxStatistika_KDN = new TextBox();
+            buttonEdit_KDN = new Button();
+            textBoxEdit_KDN = new TextBox();
             checkedListBoxFilter_KDN = new CheckedListBox();
             textBoxFilter_KDN = new TextBox();
             comboBoxSortirovka_KDN = new ComboBox();
@@ -46,12 +53,12 @@
             buttonPoisk_KDN = new Button();
             textBoxPoisk1_KDN = new TextBox();
             textBoxPoisk_KDN = new TextBox();
-            textBoxEdit_KDN = new TextBox();
-            buttonEdit_KDN = new Button();
-            textBoxStatistika_KDN = new TextBox();
-            button1 = new Button();
+            groupBoxStatistika_KDN = new GroupBox();
+            chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
+            groupBoxStatistika_KDN.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)chart1).BeginInit();
             SuspendLayout();
             // 
             // buttonSpravka_KDN
@@ -84,9 +91,23 @@
             groupBox1.Controls.Add(buttonOpen_KDN);
             groupBox1.Location = new Point(12, -4);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1814, 103);
+            groupBox1.Size = new Size(1878, 103);
             groupBox1.TabIndex = 2;
             groupBox1.TabStop = false;
+            // 
+            // buttonSave_KDN
+            // 
+            buttonSave_KDN.BackColor = SystemColors.Control;
+            buttonSave_KDN.ForeColor = SystemColors.ControlText;
+            buttonSave_KDN.Image = (Image)resources.GetObject("buttonSave_KDN.Image");
+            buttonSave_KDN.ImageAlign = ContentAlignment.MiddleLeft;
+            buttonSave_KDN.Location = new Point(116, 57);
+            buttonSave_KDN.Name = "buttonSave_KDN";
+            buttonSave_KDN.Size = new Size(120, 39);
+            buttonSave_KDN.TabIndex = 2;
+            buttonSave_KDN.Text = "Сохранить";
+            buttonSave_KDN.TextAlign = ContentAlignment.MiddleRight;
+            buttonSave_KDN.UseVisualStyleBackColor = false;
             // 
             // buttonGraphic_KDN
             // 
@@ -103,20 +124,6 @@
             buttonGraphic_KDN.TextAlign = ContentAlignment.MiddleRight;
             buttonGraphic_KDN.UseVisualStyleBackColor = false;
             // 
-            // buttonSave_KDN
-            // 
-            buttonSave_KDN.BackColor = SystemColors.Control;
-            buttonSave_KDN.ForeColor = SystemColors.ControlText;
-            buttonSave_KDN.Image = (Image)resources.GetObject("buttonSave_KDN.Image");
-            buttonSave_KDN.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonSave_KDN.Location = new Point(116, 57);
-            buttonSave_KDN.Name = "buttonSave_KDN";
-            buttonSave_KDN.Size = new Size(120, 39);
-            buttonSave_KDN.TabIndex = 2;
-            buttonSave_KDN.Text = "Сохранить";
-            buttonSave_KDN.TextAlign = ContentAlignment.MiddleRight;
-            buttonSave_KDN.UseVisualStyleBackColor = false;
-            // 
             // imageList1
             // 
             imageList1.ColorDepth = ColorDepth.Depth32Bit;
@@ -125,7 +132,7 @@
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(button1);
+            groupBox2.Controls.Add(buttonData_KDN);
             groupBox2.Controls.Add(textBoxStatistika_KDN);
             groupBox2.Controls.Add(buttonGraphic_KDN);
             groupBox2.Controls.Add(buttonEdit_KDN);
@@ -141,9 +148,63 @@
             groupBox2.Controls.Add(textBoxPoisk_KDN);
             groupBox2.Location = new Point(12, 98);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(1814, 152);
+            groupBox2.Size = new Size(1318, 152);
             groupBox2.TabIndex = 4;
             groupBox2.TabStop = false;
+            // 
+            // buttonData_KDN
+            // 
+            buttonData_KDN.BackColor = SystemColors.Control;
+            buttonData_KDN.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            buttonData_KDN.ForeColor = SystemColors.ControlText;
+            buttonData_KDN.Image = (Image)resources.GetObject("buttonData_KDN.Image");
+            buttonData_KDN.ImageAlign = ContentAlignment.MiddleLeft;
+            buttonData_KDN.Location = new Point(1178, 54);
+            buttonData_KDN.Name = "buttonData_KDN";
+            buttonData_KDN.Size = new Size(131, 62);
+            buttonData_KDN.TabIndex = 14;
+            buttonData_KDN.Text = "Данные";
+            buttonData_KDN.TextAlign = ContentAlignment.MiddleRight;
+            buttonData_KDN.UseVisualStyleBackColor = false;
+            // 
+            // textBoxStatistika_KDN
+            // 
+            textBoxStatistika_KDN.BorderStyle = BorderStyle.None;
+            textBoxStatistika_KDN.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            textBoxStatistika_KDN.Location = new Point(1055, 26);
+            textBoxStatistika_KDN.Multiline = true;
+            textBoxStatistika_KDN.Name = "textBoxStatistika_KDN";
+            textBoxStatistika_KDN.ReadOnly = true;
+            textBoxStatistika_KDN.Size = new Size(162, 22);
+            textBoxStatistika_KDN.TabIndex = 13;
+            textBoxStatistika_KDN.Text = "Статистика:";
+            // 
+            // buttonEdit_KDN
+            // 
+            buttonEdit_KDN.BackColor = SystemColors.Control;
+            buttonEdit_KDN.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            buttonEdit_KDN.ForeColor = SystemColors.ControlText;
+            buttonEdit_KDN.Image = (Image)resources.GetObject("buttonEdit_KDN.Image");
+            buttonEdit_KDN.ImageAlign = ContentAlignment.MiddleLeft;
+            buttonEdit_KDN.Location = new Point(840, 54);
+            buttonEdit_KDN.Name = "buttonEdit_KDN";
+            buttonEdit_KDN.Size = new Size(170, 64);
+            buttonEdit_KDN.TabIndex = 12;
+            buttonEdit_KDN.Text = "Редактировать";
+            buttonEdit_KDN.TextAlign = ContentAlignment.MiddleRight;
+            buttonEdit_KDN.UseVisualStyleBackColor = false;
+            // 
+            // textBoxEdit_KDN
+            // 
+            textBoxEdit_KDN.BorderStyle = BorderStyle.None;
+            textBoxEdit_KDN.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            textBoxEdit_KDN.Location = new Point(840, 26);
+            textBoxEdit_KDN.Multiline = true;
+            textBoxEdit_KDN.Name = "textBoxEdit_KDN";
+            textBoxEdit_KDN.ReadOnly = true;
+            textBoxEdit_KDN.Size = new Size(162, 31);
+            textBoxEdit_KDN.TabIndex = 11;
+            textBoxEdit_KDN.Text = "Форматирование:";
             // 
             // checkedListBoxFilter_KDN
             // 
@@ -249,65 +310,38 @@
             textBoxPoisk_KDN.TabIndex = 0;
             textBoxPoisk_KDN.Text = "Поиск:";
             // 
-            // textBoxEdit_KDN
+            // groupBoxStatistika_KDN
             // 
-            textBoxEdit_KDN.BorderStyle = BorderStyle.None;
-            textBoxEdit_KDN.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            textBoxEdit_KDN.Location = new Point(840, 26);
-            textBoxEdit_KDN.Multiline = true;
-            textBoxEdit_KDN.Name = "textBoxEdit_KDN";
-            textBoxEdit_KDN.ReadOnly = true;
-            textBoxEdit_KDN.Size = new Size(162, 31);
-            textBoxEdit_KDN.TabIndex = 11;
-            textBoxEdit_KDN.Text = "Форматирование:";
+            groupBoxStatistika_KDN.Controls.Add(chart1);
+            groupBoxStatistika_KDN.Location = new Point(1336, 98);
+            groupBoxStatistika_KDN.Name = "groupBoxStatistika_KDN";
+            groupBoxStatistika_KDN.Size = new Size(554, 923);
+            groupBoxStatistika_KDN.TabIndex = 5;
+            groupBoxStatistika_KDN.TabStop = false;
             // 
-            // buttonEdit_KDN
+            // chart1
             // 
-            buttonEdit_KDN.BackColor = SystemColors.Control;
-            buttonEdit_KDN.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            buttonEdit_KDN.ForeColor = SystemColors.ControlText;
-            buttonEdit_KDN.Image = (Image)resources.GetObject("buttonEdit_KDN.Image");
-            buttonEdit_KDN.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEdit_KDN.Location = new Point(840, 54);
-            buttonEdit_KDN.Name = "buttonEdit_KDN";
-            buttonEdit_KDN.Size = new Size(170, 64);
-            buttonEdit_KDN.TabIndex = 12;
-            buttonEdit_KDN.Text = "Редактировать";
-            buttonEdit_KDN.TextAlign = ContentAlignment.MiddleRight;
-            buttonEdit_KDN.UseVisualStyleBackColor = false;
-            // 
-            // textBoxStatistika_KDN
-            // 
-            textBoxStatistika_KDN.BorderStyle = BorderStyle.None;
-            textBoxStatistika_KDN.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            textBoxStatistika_KDN.Location = new Point(1055, 26);
-            textBoxStatistika_KDN.Multiline = true;
-            textBoxStatistika_KDN.Name = "textBoxStatistika_KDN";
-            textBoxStatistika_KDN.ReadOnly = true;
-            textBoxStatistika_KDN.Size = new Size(162, 22);
-            textBoxStatistika_KDN.TabIndex = 13;
-            textBoxStatistika_KDN.Text = "Статистика:";
-            // 
-            // button1
-            // 
-            button1.BackColor = SystemColors.Control;
-            button1.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            button1.ForeColor = SystemColors.ControlText;
-            button1.Image = (Image)resources.GetObject("button1.Image");
-            button1.ImageAlign = ContentAlignment.MiddleLeft;
-            button1.Location = new Point(1178, 54);
-            button1.Name = "button1";
-            button1.Size = new Size(131, 62);
-            button1.TabIndex = 14;
-            button1.Text = "Данные";
-            button1.TextAlign = ContentAlignment.MiddleRight;
-            button1.UseVisualStyleBackColor = false;
+            chartArea1.Name = "ChartArea1";
+            chart1.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            chart1.Legends.Add(legend1);
+            chart1.Location = new Point(6, 376);
+            chart1.Name = "chart1";
+            series1.ChartArea = "ChartArea1";
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            chart1.Series.Add(series1);
+            chart1.Size = new Size(542, 541);
+            chart1.TabIndex = 6;
+            chart1.Text = "chart1";
+            chart1.Click += this.chart1_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1838, 855);
+            ClientSize = new Size(1902, 1033);
+            Controls.Add(groupBoxStatistika_KDN);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             MinimumSize = new Size(920, 520);
@@ -317,6 +351,8 @@
             groupBox1.ResumeLayout(false);
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
+            groupBoxStatistika_KDN.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)chart1).EndInit();
             ResumeLayout(false);
         }
 
@@ -340,7 +376,9 @@
         private TextBox textBoxFilter_KDN;
         private Button buttonEdit_KDN;
         private TextBox textBoxEdit_KDN;
-        private Button button1;
+        private Button buttonData_KDN;
         private TextBox textBoxStatistika_KDN;
+        private GroupBox groupBoxStatistika_KDN;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
     }
 }
