@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Windows.Forms;
@@ -13,22 +14,73 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
         private string[,] matrix_KDN = new string[0, 0];
         private string filePath_KDN = "";
 
+        private Label? lblStatCount_KDN;
+        private Label? lblStatSum_KDN;
+        private Label? lblStatAvg_KDN;
+        private Label? lblStatMin_KDN;
+        private Label? lblStatMax_KDN;
+
+        private static readonly string[] DefaultColumns_KDN =
+        {
+            "Код", "Дата", "Длительность", "Тема", "Стоимость", "Актёр", "Амплуа"
+        };
+
         public Form_KDN()
         {
             InitializeComponent();
 
             comboBoxSortirovka_KDN.Items.Clear();
-            comboBoxSortirovka_KDN.Items.AddRange(new object[]
-            {
-                "Код", "Дата", "Длительность", "Тема", "Стоимость", "Актёр", "Амплуа"
-            });
+            comboBoxSortirovka_KDN.Items.AddRange(DefaultColumns_KDN);
             comboBoxSortirovka_KDN.SelectedIndex = 4;
 
             dataGridViewTablica_KDN.ReadOnly = true;
             dataGridViewTablica_KDN.AllowUserToAddRows = false;
+            dataGridViewTablica_KDN.AllowUserToDeleteRows = false;
             dataGridViewTablica_KDN.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridViewTablica_KDN.RowHeadersVisible = true;
+            dataGridViewTablica_KDN.RowHeadersWidth = 56;
+            dataGridViewTablica_KDN.RowHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewTablica_KDN.RowHeadersDefaultCellStyle.Padding = new Padding(0, 0, 6, 0);
+            dataGridViewTablica_KDN.RowsAdded += (_, __) => UpdateRowNumbers_KDN();
+            dataGridViewTablica_KDN.RowsRemoved += (_, __) => UpdateRowNumbers_KDN();
+            dataGridViewTablica_KDN.RowPostPaint += dataGridViewTablica_KDN_RowPostPaint;
 
+            FillColumnFilter_KDN(DefaultColumns_KDN);
+            InitStatsLabels_KDN();
             WireEvents_KDN();
+            ApplyAdaptiveLayout_KDN();
+        }
+
+        private void InitStatsLabels_KDN()
+        {
+            groupBoxStatistika_KDN.Text = "Статистика по стоимости";
+
+            lblStatCount_KDN = CreateStatLabel_KDN("lblStatCount_KDN", 28, "Кол-во: —");
+            lblStatSum_KDN = CreateStatLabel_KDN("lblStatSum_KDN", 58, "Сумма: —");
+            lblStatAvg_KDN = CreateStatLabel_KDN("lblStatAvg_KDN", 88, "Среднее: —");
+            lblStatMin_KDN = CreateStatLabel_KDN("lblStatMin_KDN", 118, "Min: —");
+            lblStatMax_KDN = CreateStatLabel_KDN("lblStatMax_KDN", 148, "Max: —");
+        }
+
+        private Label CreateStatLabel_KDN(string name, int top, string text)
+        {
+            Control? existing = groupBoxStatistika_KDN.Controls[name];
+            if (existing is Label lbl)
+            {
+                lbl.Text = text;
+                return lbl;
+            }
+
+            Label created = new Label
+            {
+                Name = name,
+                Text = text,
+                Location = new Point(16, top),
+                AutoSize = true,
+                Font = new Font("Segoe UI", 11.5F, FontStyle.Regular)
+            };
+            groupBoxStatistika_KDN.Controls.Add(created);
+            return created;
         }
 
         private void WireEvents_KDN()
@@ -62,6 +114,22 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
 
             buttonGraphic_KDN.Click -= buttonGraphic_KDN_Click;
             buttonGraphic_KDN.Click += buttonGraphic_KDN_Click;
+
+            Resize -= Form_KDN_Resize;
+            Resize += Form_KDN_Resize;
+        }
+
+        private void Form_KDN_Resize(object? sender, EventArgs e)
+        {
+            ApplyAdaptiveLayout_KDN();
+        }
+
+        private void ApplyAdaptiveLayout_KDN()
+        {
+            MinimumSize = new Size(1024, 620);
+
+            dataGridViewTablica_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            groupBoxStatistika_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         }
 
         private void buttonOpen_KDN_Click(object? sender, EventArgs e)
@@ -74,8 +142,9 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
             {
                 filePath_KDN = openFileDialog_KDN.FileName;
                 matrix_KDN = ds_KDN.LoadCsv(filePath_KDN);
-                FillTopics_KDN(matrix_KDN);
                 ShowMatrix_KDN(matrix_KDN);
+                FillColumnFilterFromGrid_KDN();
+                ResetStatsLabels_KDN();
             }
             catch (Exception ex)
             {
@@ -123,34 +192,73 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
 
         private void buttonPoisk_KDN_Click(object? sender, EventArgs e)
         {
-            ApplyFilterSearchSort_KDN(descending: null);
+            ApplySearchAndSort_KDN(descending: null);
         }
 
         private void buttonSortirovkaUp_KDN_Click(object? sender, EventArgs e)
         {
-            ApplyFilterSearchSort_KDN(descending: false);
+            ApplySearchAndSort_KDN(descending: false);
         }
 
         private void buttonSortirovkaDown_KDN_Click(object? sender, EventArgs e)
         {
-            ApplyFilterSearchSort_KDN(descending: true);
+            ApplySearchAndSort_KDN(descending: true);
         }
 
         private void checkedListBoxFilter_KDN_ItemCheck(object? sender, ItemCheckEventArgs e)
         {
-            BeginInvoke(new Action(() => ApplyFilterSearchSort_KDN(descending: null)));
+            BeginInvoke(new Action(() => ApplyColumnVisibility_KDN()));
+        }
+
+        private void ApplyColumnVisibility_KDN()
+        {
+            if (dataGridViewTablica_KDN.Columns.Count == 0) return;
+
+            int checkedCount = 0;
+            for (int i = 0; i < checkedListBoxFilter_KDN.Items.Count; i++)
+            {
+                if (checkedListBoxFilter_KDN.GetItemChecked(i)) checkedCount++;
+            }
+
+            for (int c = 0; c < dataGridViewTablica_KDN.Columns.Count; c++)
+            {
+                if (checkedCount == 0)
+                {
+                    dataGridViewTablica_KDN.Columns[c].Visible = true;
+                }
+                else
+                {
+                    bool visible = c < checkedListBoxFilter_KDN.Items.Count &&
+                                   checkedListBoxFilter_KDN.GetItemChecked(c);
+                    dataGridViewTablica_KDN.Columns[c].Visible = visible;
+                }
+            }
         }
 
         private void buttonEdit_KDN_Click(object? sender, EventArgs e)
         {
-            dataGridViewTablica_KDN.ReadOnly = !dataGridViewTablica_KDN.ReadOnly;
-            dataGridViewTablica_KDN.AllowUserToAddRows = !dataGridViewTablica_KDN.ReadOnly;
-            buttonEdit_KDN.Text = dataGridViewTablica_KDN.ReadOnly ? "Редактировать" : "Готово";
+            bool enterEditMode = dataGridViewTablica_KDN.ReadOnly;
 
-            if (dataGridViewTablica_KDN.ReadOnly && dataGridViewTablica_KDN.Columns.Count > 0)
+            dataGridViewTablica_KDN.ReadOnly = !enterEditMode;
+            dataGridViewTablica_KDN.AllowUserToAddRows = enterEditMode;
+            dataGridViewTablica_KDN.AllowUserToDeleteRows = enterEditMode;
+            buttonEdit_KDN.Text = enterEditMode ? "Готово" : "Редактировать";
+
+            if (enterEditMode)
+            {
+                if (dataGridViewTablica_KDN.Columns.Count == 0)
+                {
+                    foreach (string col in DefaultColumns_KDN)
+                        dataGridViewTablica_KDN.Columns.Add("c" + dataGridViewTablica_KDN.Columns.Count, col);
+                }
+                UpdateRowNumbers_KDN();
+                dataGridViewTablica_KDN.Focus();
+            }
+            else if (dataGridViewTablica_KDN.Columns.Count > 0)
             {
                 matrix_KDN = ReadGrid_KDN();
-                FillTopics_KDN(matrix_KDN);
+                FillColumnFilterFromGrid_KDN();
+                UpdateRowNumbers_KDN();
             }
         }
 
@@ -159,19 +267,29 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
             int rows = dataGridViewTablica_KDN.Rows.Count;
             if (dataGridViewTablica_KDN.AllowUserToAddRows && rows > 0) rows--;
 
-            if (dataGridViewTablica_KDN.Columns.Count <= 4 || rows == 0) return;
+            int costCol = FindColumnIndex_KDN("Стоимость", 4);
+            if (dataGridViewTablica_KDN.Columns.Count <= costCol || rows == 0)
+            {
+                ResetStatsLabels_KDN();
+                return;
+            }
 
             double[] vals = new double[rows];
             int n = 0;
 
             for (int r = 0; r < rows; r++)
             {
-                string s = (Convert.ToString(dataGridViewTablica_KDN.Rows[r].Cells[4].Value) ?? "")
-                    .Replace("₽", "").Replace("\u00A0", "").Replace(" ", "").Trim();
+                string s = Convert.ToString(dataGridViewTablica_KDN.Rows[r].Cells[costCol].Value) ?? "";
                 if (TryParseNumber_KDN(s, out double v))
                 {
                     vals[n++] = v;
                 }
+            }
+
+            if (n == 0)
+            {
+                ResetStatsLabels_KDN();
+                return;
             }
 
             double[] costs = new double[n];
@@ -183,78 +301,57 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
             double min = ds_KDN.GetMin(costs);
             double max = ds_KDN.GetMax(costs);
 
-            groupBoxStatistika_KDN.Text =
-                $"Кол-во: {count} | Сумма: {sum:N0} ₽ | Среднее: {avg:N0} ₽ | Min: {min:N0} ₽ | Max: {max:N0} ₽";
+            InitStatsLabels_KDN();
+            lblStatCount_KDN!.Text = $"Кол-во:   {count}";
+            lblStatSum_KDN!.Text = $"Сумма:    {FormatRub_KDN(sum)}";
+            lblStatAvg_KDN!.Text = $"Среднее: {FormatRub_KDN(avg)}";
+            lblStatMin_KDN!.Text = $"Min:         {FormatRub_KDN(min)}";
+            lblStatMax_KDN!.Text = $"Max:        {FormatRub_KDN(max)}";
         }
 
         private void buttonGraphic_KDN_Click(object? sender, EventArgs e)
         {
-            string[,] data = ReadGrid_KDN();
-            int rows = data.GetLength(0);
-            int cols = data.GetLength(1);
-            if (rows <= 1 || cols <= 4) return;
-
-            chartGraphic_KDN.Series[0].Points.Clear();
-
-            string[] topics = new string[rows];
-            double[] sums = new double[rows];
-            int tCount = 0;
-
-            for (int r = 1; r < rows; r++)
-            {
-                string topic = data[r, 3] ?? "";
-                if (!TryParseNumber_KDN(data[r, 4] ?? "", out double cost)) continue;
-
-                int idx = -1;
-                for (int i = 0; i < tCount; i++)
-                {
-                    if (topics[i] == topic) { idx = i; break; }
-                }
-
-                if (idx == -1)
-                {
-                    topics[tCount] = topic;
-                    sums[tCount] = cost;
-                    tCount++;
-                }
-                else
-                {
-                    sums[idx] += cost;
-                }
-            }
-
-            for (int i = 0; i < tCount; i++)
-            {
-                chartGraphic_KDN.Series[0].Points.AddXY(topics[i], sums[i]);
-            }
+            // Блок графика временно убран
         }
 
-        private void ApplyFilterSearchSort_KDN(bool? descending)
+        private int FindColumnIndex_KDN(string headerName, int fallback)
+        {
+            for (int c = 0; c < dataGridViewTablica_KDN.Columns.Count; c++)
+            {
+                if (string.Equals(dataGridViewTablica_KDN.Columns[c].HeaderText?.Trim(), headerName, StringComparison.OrdinalIgnoreCase))
+                    return c;
+            }
+            return fallback;
+        }
+
+        private string FormatRub_KDN(double value)
+        {
+            string formatted = Math.Round(value).ToString("N0", CultureInfo.GetCultureInfo("ru-RU"))
+                .Replace('\u00A0', ' ');
+            return formatted + " ₽";
+        }
+
+        private void ResetStatsLabels_KDN()
+        {
+            InitStatsLabels_KDN();
+            lblStatCount_KDN!.Text = "Кол-во: —";
+            lblStatSum_KDN!.Text = "Сумма: —";
+            lblStatAvg_KDN!.Text = "Среднее: —";
+            lblStatMin_KDN!.Text = "Min: —";
+            lblStatMax_KDN!.Text = "Max: —";
+        }
+
+        private void ApplySearchAndSort_KDN(bool? descending)
         {
             int rows = matrix_KDN.GetLength(0);
             int cols = matrix_KDN.GetLength(1);
             if (rows <= 1 || cols == 0) return;
 
             string query = (textBoxPoisk1_KDN.Text ?? "").Trim().ToLowerInvariant();
-
-            var activeTopics = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            for (int i = 0; i < checkedListBoxFilter_KDN.Items.Count; i++)
-            {
-                if (!checkedListBoxFilter_KDN.GetItemChecked(i)) continue;
-                string? topic = checkedListBoxFilter_KDN.Items[i]?.ToString()?.Trim();
-                if (!string.IsNullOrEmpty(topic))
-                {
-                    activeTopics.Add(topic);
-                }
-            }
-
             var matchedRows = new List<int>();
+
             for (int r = 1; r < rows; r++)
             {
-                string topic = cols > 3 ? (matrix_KDN[r, 3] ?? "").Trim() : "";
-                if (activeTopics.Count > 0 && !activeTopics.Contains(topic))
-                    continue;
-
                 if (!string.IsNullOrEmpty(query))
                 {
                     bool found = false;
@@ -306,12 +403,56 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
             }
 
             ShowMatrix_KDN(result);
+            ApplyColumnVisibility_KDN();
         }
 
         private bool TryParseNumber_KDN(string raw, out double value)
         {
             string clean = raw.Replace("₽", "").Replace("\u00A0", "").Replace(" ", "").Replace(',', '.').Trim();
             return double.TryParse(clean, NumberStyles.Any, CultureInfo.InvariantCulture, out value);
+        }
+
+        private void dataGridViewTablica_KDN_RowPostPaint(object? sender, DataGridViewRowPostPaintEventArgs e)
+        {
+            int lastDataRow = dataGridViewTablica_KDN.AllowUserToAddRows
+                ? dataGridViewTablica_KDN.Rows.Count - 1
+                : dataGridViewTablica_KDN.Rows.Count;
+
+            string label = e.RowIndex < lastDataRow ? (e.RowIndex + 1).ToString() : "*";
+            dataGridViewTablica_KDN.Rows[e.RowIndex].HeaderCell.Value = string.Empty;
+
+            Rectangle bounds = new Rectangle(
+                e.RowBounds.Left + 2,
+                e.RowBounds.Top,
+                dataGridViewTablica_KDN.RowHeadersWidth - 6,
+                e.RowBounds.Height);
+
+            TextRenderer.DrawText(
+                e.Graphics,
+                label,
+                dataGridViewTablica_KDN.Font,
+                bounds,
+                dataGridViewTablica_KDN.RowHeadersDefaultCellStyle.ForeColor,
+                TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
+        }
+
+        private void UpdateRowNumbers_KDN()
+        {
+            int count = dataGridViewTablica_KDN.Rows.Count;
+            int digits = Math.Max(1, count.ToString().Length);
+            int neededWidth = Math.Max(52, digits * 10 + 22);
+
+            if (dataGridViewTablica_KDN.RowHeadersWidth != neededWidth)
+                dataGridViewTablica_KDN.RowHeadersWidth = neededWidth;
+
+            if (dataGridViewTablica_KDN.IsHandleCreated)
+            {
+                dataGridViewTablica_KDN.Invalidate(new Rectangle(
+                    0,
+                    0,
+                    dataGridViewTablica_KDN.RowHeadersWidth,
+                    dataGridViewTablica_KDN.Height));
+            }
         }
 
         private void ShowMatrix_KDN(string[,] data)
@@ -330,10 +471,19 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
 
             for (int r = 1; r < rows; r++)
             {
+                bool allEmpty = true;
                 object[] row = new object[cols];
-                for (int c = 0; c < cols; c++) row[c] = data[r, c] ?? "";
-                dataGridViewTablica_KDN.Rows.Add(row);
+                for (int c = 0; c < cols; c++)
+                {
+                    string val = data[r, c] ?? "";
+                    if (!string.IsNullOrWhiteSpace(val)) allEmpty = false;
+                    row[c] = val;
+                }
+                if (!allEmpty)
+                    dataGridViewTablica_KDN.Rows.Add(row);
             }
+
+            UpdateRowNumbers_KDN();
         }
 
         private string[,] ReadGrid_KDN()
@@ -356,21 +506,26 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
             return data;
         }
 
-        private void FillTopics_KDN(string[,] data)
+        private void FillColumnFilter_KDN(string[] columns)
         {
             checkedListBoxFilter_KDN.Items.Clear();
-            int rows = data.GetLength(0);
-            int cols = data.GetLength(1);
-            if (rows <= 1 || cols <= 3) return;
-
-            for (int r = 1; r < rows; r++)
+            foreach (string col in columns)
             {
-                string topic = (data[r, 3] ?? "").Trim();
-                if (!string.IsNullOrWhiteSpace(topic) && !checkedListBoxFilter_KDN.Items.Contains(topic))
-                {
-                    checkedListBoxFilter_KDN.Items.Add(topic);
-                }
+                if (!string.IsNullOrWhiteSpace(col))
+                    checkedListBoxFilter_KDN.Items.Add(col, false);
             }
+        }
+
+        private void FillColumnFilterFromGrid_KDN()
+        {
+            int cols = dataGridViewTablica_KDN.Columns.Count;
+            if (cols == 0) return;
+
+            string[] headers = new string[cols];
+            for (int c = 0; c < cols; c++)
+                headers[c] = dataGridViewTablica_KDN.Columns[c].HeaderText ?? ("Столбец " + (c + 1));
+
+            FillColumnFilter_KDN(headers);
         }
     }
 }
