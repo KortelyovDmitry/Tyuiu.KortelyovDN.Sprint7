@@ -1,6 +1,6 @@
 ﻿namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
 {
-    partial class Form1
+    partial class Form_KDN
     {
         /// <summary>
         ///  Required designer variable.
@@ -28,8 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form_KDN));
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
@@ -38,7 +37,6 @@
             groupBox1 = new GroupBox();
             buttonSave_KDN = new Button();
             buttonGraphic_KDN = new Button();
-            imageList1 = new ImageList(components);
             groupBox2 = new GroupBox();
             buttonData_KDN = new Button();
             textBoxStatistika_KDN = new TextBox();
@@ -54,11 +52,15 @@
             textBoxPoisk1_KDN = new TextBox();
             textBoxPoisk_KDN = new TextBox();
             groupBoxStatistika_KDN = new GroupBox();
-            chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            chartGraphic_KDN = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            dataGridViewTablica_KDN = new DataGridView();
+            openFileDialog_KDN = new OpenFileDialog();
+            saveFileDialog_KDN = new SaveFileDialog();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBoxStatistika_KDN.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)chart1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)chartGraphic_KDN).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewTablica_KDN).BeginInit();
             SuspendLayout();
             // 
             // buttonSpravka_KDN
@@ -69,6 +71,7 @@
             buttonSpravka_KDN.TabIndex = 0;
             buttonSpravka_KDN.Text = "Справка";
             buttonSpravka_KDN.UseVisualStyleBackColor = true;
+            buttonSpravka_KDN.Click += buttonSpravka_KDN_Click;
             // 
             // buttonOpen_KDN
             // 
@@ -83,6 +86,7 @@
             buttonOpen_KDN.Text = "Открыть";
             buttonOpen_KDN.TextAlign = ContentAlignment.MiddleRight;
             buttonOpen_KDN.UseVisualStyleBackColor = false;
+            buttonOpen_KDN.Click += buttonOpen_KDN_Click;
             // 
             // groupBox1
             // 
@@ -108,6 +112,7 @@
             buttonSave_KDN.Text = "Сохранить";
             buttonSave_KDN.TextAlign = ContentAlignment.MiddleRight;
             buttonSave_KDN.UseVisualStyleBackColor = false;
+            buttonSave_KDN.Click += buttonSave_KDN_Click;
             // 
             // buttonGraphic_KDN
             // 
@@ -123,12 +128,7 @@
             buttonGraphic_KDN.Text = "График";
             buttonGraphic_KDN.TextAlign = ContentAlignment.MiddleRight;
             buttonGraphic_KDN.UseVisualStyleBackColor = false;
-            // 
-            // imageList1
-            // 
-            imageList1.ColorDepth = ColorDepth.Depth32Bit;
-            imageList1.ImageSize = new Size(16, 16);
-            imageList1.TransparentColor = Color.Transparent;
+            buttonGraphic_KDN.Click += buttonGraphic_KDN_Click;
             // 
             // groupBox2
             // 
@@ -166,6 +166,7 @@
             buttonData_KDN.Text = "Данные";
             buttonData_KDN.TextAlign = ContentAlignment.MiddleRight;
             buttonData_KDN.UseVisualStyleBackColor = false;
+            buttonData_KDN.Click += buttonData_KDN_Click;
             // 
             // textBoxStatistika_KDN
             // 
@@ -193,6 +194,7 @@
             buttonEdit_KDN.Text = "Редактировать";
             buttonEdit_KDN.TextAlign = ContentAlignment.MiddleRight;
             buttonEdit_KDN.UseVisualStyleBackColor = false;
+            buttonEdit_KDN.Click += buttonEdit_KDN_Click;
             // 
             // textBoxEdit_KDN
             // 
@@ -248,6 +250,7 @@
             buttonSortirovkaUp_KDN.TabIndex = 8;
             buttonSortirovkaUp_KDN.Text = "По возр.";
             buttonSortirovkaUp_KDN.UseVisualStyleBackColor = false;
+            buttonSortirovkaUp_KDN.Click += buttonSortirovkaUp_KDN_Click;
             // 
             // buttonSortirovkaDown_KDN
             // 
@@ -261,6 +264,7 @@
             buttonSortirovkaDown_KDN.TabIndex = 7;
             buttonSortirovkaDown_KDN.Text = "По убыв.";
             buttonSortirovkaDown_KDN.UseVisualStyleBackColor = false;
+            buttonSortirovkaDown_KDN.Click += buttonSortirovkaDown_KDN_Click;
             // 
             // textBoxSoritovka_KDN
             // 
@@ -288,6 +292,7 @@
             buttonPoisk_KDN.Text = "Искать";
             buttonPoisk_KDN.TextAlign = ContentAlignment.MiddleRight;
             buttonPoisk_KDN.UseVisualStyleBackColor = false;
+            buttonPoisk_KDN.Click += buttonPoisk_KDN_Click;
             // 
             // textBoxPoisk1_KDN
             // 
@@ -312,47 +317,62 @@
             // 
             // groupBoxStatistika_KDN
             // 
-            groupBoxStatistika_KDN.Controls.Add(chart1);
+            groupBoxStatistika_KDN.Controls.Add(chartGraphic_KDN);
             groupBoxStatistika_KDN.Location = new Point(1336, 98);
             groupBoxStatistika_KDN.Name = "groupBoxStatistika_KDN";
             groupBoxStatistika_KDN.Size = new Size(554, 923);
             groupBoxStatistika_KDN.TabIndex = 5;
             groupBoxStatistika_KDN.TabStop = false;
+            groupBoxStatistika_KDN.Text = "Статистика";
             // 
-            // chart1
+            // chartGraphic_KDN
             // 
             chartArea1.Name = "ChartArea1";
-            chart1.ChartAreas.Add(chartArea1);
+            chartGraphic_KDN.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
-            chart1.Legends.Add(legend1);
-            chart1.Location = new Point(6, 376);
-            chart1.Name = "chart1";
+            chartGraphic_KDN.Legends.Add(legend1);
+            chartGraphic_KDN.Location = new Point(6, 376);
+            chartGraphic_KDN.Name = "chartGraphic_KDN";
             series1.ChartArea = "ChartArea1";
             series1.Legend = "Legend1";
             series1.Name = "Series1";
-            chart1.Series.Add(series1);
-            chart1.Size = new Size(542, 541);
-            chart1.TabIndex = 6;
-            chart1.Text = "chart1";
-            chart1.Click += this.chart1_Click;
+            chartGraphic_KDN.Series.Add(series1);
+            chartGraphic_KDN.Size = new Size(542, 541);
+            chartGraphic_KDN.TabIndex = 6;
+            chartGraphic_KDN.Text = "chart1";
             // 
-            // Form1
+            // dataGridViewTablica_KDN
+            // 
+            dataGridViewTablica_KDN.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewTablica_KDN.Location = new Point(12, 256);
+            dataGridViewTablica_KDN.Name = "dataGridViewTablica_KDN";
+            dataGridViewTablica_KDN.RowHeadersWidth = 51;
+            dataGridViewTablica_KDN.Size = new Size(1318, 765);
+            dataGridViewTablica_KDN.TabIndex = 6;
+            // 
+            // openFileDialog_KDN
+            // 
+            openFileDialog_KDN.FileName = "openFileDialog1";
+            // 
+            // Form_KDN
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1902, 1033);
+            Controls.Add(dataGridViewTablica_KDN);
             Controls.Add(groupBoxStatistika_KDN);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             MinimumSize = new Size(920, 520);
-            Name = "Form1";
+            Name = "Form_KDN";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Каталог видеоклипов | Кортелёв Д.Н.";
             groupBox1.ResumeLayout(false);
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
             groupBoxStatistika_KDN.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)chart1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)chartGraphic_KDN).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewTablica_KDN).EndInit();
             ResumeLayout(false);
         }
 
@@ -361,7 +381,6 @@
         private Button buttonSpravka_KDN;
         private Button buttonOpen_KDN;
         private GroupBox groupBox1;
-        private ImageList imageList1;
         private Button buttonSave_KDN;
         private Button buttonGraphic_KDN;
         private GroupBox groupBox2;
@@ -379,6 +398,9 @@
         private Button buttonData_KDN;
         private TextBox textBoxStatistika_KDN;
         private GroupBox groupBoxStatistika_KDN;
-        private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartGraphic_KDN;
+        private DataGridView dataGridViewTablica_KDN;
+        private OpenFileDialog openFileDialog_KDN;
+        private SaveFileDialog saveFileDialog_KDN;
     }
 }
