@@ -68,6 +68,7 @@
             // 
             // buttonSpravka_KDN
             // 
+            buttonSpravka_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             buttonSpravka_KDN.Location = new Point(6, 16);
             buttonSpravka_KDN.Name = "buttonSpravka_KDN";
             buttonSpravka_KDN.Size = new Size(104, 35);
@@ -78,6 +79,7 @@
             // 
             // buttonOpen_KDN
             // 
+            buttonOpen_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             buttonOpen_KDN.BackColor = SystemColors.Control;
             buttonOpen_KDN.ForeColor = SystemColors.ControlText;
             buttonOpen_KDN.Image = (Image)resources.GetObject("buttonOpen_KDN.Image");
@@ -93,6 +95,7 @@
             // 
             // groupBox1
             // 
+            groupBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             groupBox1.Controls.Add(buttonRuk_KDN);
             groupBox1.Controls.Add(buttonSave_KDN);
             groupBox1.Controls.Add(buttonSpravka_KDN);
@@ -105,6 +108,7 @@
             // 
             // buttonRuk_KDN
             // 
+            buttonRuk_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             buttonRuk_KDN.Location = new Point(116, 16);
             buttonRuk_KDN.Name = "buttonRuk_KDN";
             buttonRuk_KDN.Size = new Size(120, 35);
@@ -114,6 +118,7 @@
             // 
             // buttonSave_KDN
             // 
+            buttonSave_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             buttonSave_KDN.BackColor = SystemColors.Control;
             buttonSave_KDN.ForeColor = SystemColors.ControlText;
             buttonSave_KDN.Image = (Image)resources.GetObject("buttonSave_KDN.Image");
@@ -129,6 +134,7 @@
             // 
             // buttonGraphic_KDN
             // 
+            buttonGraphic_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             buttonGraphic_KDN.BackColor = SystemColors.Control;
             buttonGraphic_KDN.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 204);
             buttonGraphic_KDN.ForeColor = SystemColors.ControlText;
@@ -145,6 +151,7 @@
             // 
             // groupBox2
             // 
+            groupBox2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             groupBox2.Controls.Add(buttonData_KDN);
             groupBox2.Controls.Add(textBoxStatistika_KDN);
             groupBox2.Controls.Add(buttonGraphic_KDN);
@@ -183,18 +190,20 @@
             // 
             // textBoxStatistika_KDN
             // 
+            textBoxStatistika_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             textBoxStatistika_KDN.BorderStyle = BorderStyle.None;
             textBoxStatistika_KDN.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 204);
             textBoxStatistika_KDN.Location = new Point(1055, 26);
             textBoxStatistika_KDN.Multiline = true;
             textBoxStatistika_KDN.Name = "textBoxStatistika_KDN";
             textBoxStatistika_KDN.ReadOnly = true;
-            textBoxStatistika_KDN.Size = new Size(162, 22);
+            textBoxStatistika_KDN.Size = new Size(162, 30);
             textBoxStatistika_KDN.TabIndex = 13;
             textBoxStatistika_KDN.Text = "Статистика:";
             // 
             // buttonEdit_KDN
             // 
+            buttonEdit_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             buttonEdit_KDN.BackColor = SystemColors.Control;
             buttonEdit_KDN.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 204);
             buttonEdit_KDN.ForeColor = SystemColors.ControlText;
@@ -211,6 +220,7 @@
             // 
             // textBoxEdit_KDN
             // 
+            textBoxEdit_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             textBoxEdit_KDN.BorderStyle = BorderStyle.None;
             textBoxEdit_KDN.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 204);
             textBoxEdit_KDN.Location = new Point(840, 26);
@@ -223,6 +233,7 @@
             // 
             // checkedListBoxFilter_KDN
             // 
+            checkedListBoxFilter_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             checkedListBoxFilter_KDN.FormattingEnabled = true;
             checkedListBoxFilter_KDN.Items.AddRange(new object[] { "Код", "Дата", "Длительность", "Тема", "Стоимость", "Актёр", "Амплуа" });
             checkedListBoxFilter_KDN.Location = new Point(584, 26);
@@ -232,18 +243,20 @@
             // 
             // textBoxFilter_KDN
             // 
+            textBoxFilter_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             textBoxFilter_KDN.BorderStyle = BorderStyle.None;
             textBoxFilter_KDN.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 204);
             textBoxFilter_KDN.Location = new Point(504, 29);
             textBoxFilter_KDN.Multiline = true;
             textBoxFilter_KDN.Name = "textBoxFilter_KDN";
             textBoxFilter_KDN.ReadOnly = true;
-            textBoxFilter_KDN.Size = new Size(74, 28);
+            textBoxFilter_KDN.Size = new Size(74, 30);
             textBoxFilter_KDN.TabIndex = 9;
             textBoxFilter_KDN.Text = "Фильтр:";
             // 
             // comboBoxSortirovka_KDN
             // 
+            comboBoxSortirovka_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             comboBoxSortirovka_KDN.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 204);
             comboBoxSortirovka_KDN.FormattingEnabled = true;
             comboBoxSortirovka_KDN.Location = new Point(122, 77);
@@ -253,6 +266,7 @@
             // 
             // buttonSortirovkaUp_KDN
             // 
+            buttonSortirovkaUp_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             buttonSortirovkaUp_KDN.BackColor = SystemColors.Control;
             buttonSortirovkaUp_KDN.Font = new Font("Segoe UI", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 204);
             buttonSortirovkaUp_KDN.ForeColor = SystemColors.ControlText;
@@ -267,6 +281,7 @@
             // 
             // buttonSortirovkaDown_KDN
             // 
+            buttonSortirovkaDown_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             buttonSortirovkaDown_KDN.BackColor = SystemColors.Control;
             buttonSortirovkaDown_KDN.Font = new Font("Segoe UI", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 204);
             buttonSortirovkaDown_KDN.ForeColor = SystemColors.ControlText;
@@ -281,6 +296,7 @@
             // 
             // textBoxSoritovka_KDN
             // 
+            textBoxSoritovka_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             textBoxSoritovka_KDN.BorderStyle = BorderStyle.None;
             textBoxSoritovka_KDN.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 204);
             textBoxSoritovka_KDN.Location = new Point(8, 88);
@@ -293,6 +309,7 @@
             // 
             // buttonPoisk_KDN
             // 
+            buttonPoisk_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             buttonPoisk_KDN.BackColor = SystemColors.Control;
             buttonPoisk_KDN.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 204);
             buttonPoisk_KDN.ForeColor = SystemColors.ControlText;
@@ -309,6 +326,7 @@
             // 
             // textBoxPoisk1_KDN
             // 
+            textBoxPoisk1_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             textBoxPoisk1_KDN.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 204);
             textBoxPoisk1_KDN.Location = new Point(79, 26);
             textBoxPoisk1_KDN.Multiline = true;
@@ -318,18 +336,20 @@
             // 
             // textBoxPoisk_KDN
             // 
+            textBoxPoisk_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             textBoxPoisk_KDN.BorderStyle = BorderStyle.None;
             textBoxPoisk_KDN.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 204);
             textBoxPoisk_KDN.Location = new Point(8, 36);
             textBoxPoisk_KDN.Multiline = true;
             textBoxPoisk_KDN.Name = "textBoxPoisk_KDN";
             textBoxPoisk_KDN.ReadOnly = true;
-            textBoxPoisk_KDN.Size = new Size(65, 28);
+            textBoxPoisk_KDN.Size = new Size(65, 30);
             textBoxPoisk_KDN.TabIndex = 0;
             textBoxPoisk_KDN.Text = "Поиск:";
             // 
             // groupBoxStatistika_KDN
             // 
+            groupBoxStatistika_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             groupBoxStatistika_KDN.Controls.Add(chartGraphic_KDN);
             groupBoxStatistika_KDN.Location = new Point(1336, 98);
             groupBoxStatistika_KDN.Name = "groupBoxStatistika_KDN";
@@ -340,6 +360,7 @@
             // 
             // chartGraphic_KDN
             // 
+            chartGraphic_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             chartArea1.Name = "ChartArea1";
             chartGraphic_KDN.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
@@ -356,6 +377,7 @@
             // 
             // dataGridViewTablica_KDN
             // 
+            dataGridViewTablica_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridViewTablica_KDN.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewTablica_KDN.Location = new Point(12, 256);
             dataGridViewTablica_KDN.Name = "dataGridViewTablica_KDN";

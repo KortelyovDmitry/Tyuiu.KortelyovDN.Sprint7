@@ -22,6 +22,12 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
         private Label? lblStatMin_KDN;
         private Label? lblStatMax_KDN;
 
+        private readonly Dictionary<Control, Rectangle> initialBounds_KDN = new Dictionary<Control, Rectangle>();
+        private readonly Dictionary<Control, float> initialFontSizes_KDN = new Dictionary<Control, float>();
+        private Size initialClientSize_KDN;
+        private bool layoutCaptured_KDN;
+        private bool isScaling_KDN;
+
         private static readonly string[] DefaultColumns_KDN =
         {
             "Код", "Дата", "Длительность", "Тема", "Стоимость", "Актёр", "Амплуа"
@@ -30,6 +36,9 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
         public Form_KDN()
         {
             InitializeComponent();
+
+            AutoScaleMode = AutoScaleMode.Dpi;
+            MinimumSize = new Size(1180, 650);
 
             comboBoxSortirovka_KDN.Items.Clear();
             comboBoxSortirovka_KDN.Items.AddRange(DefaultColumns_KDN);
@@ -51,7 +60,73 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
             InitChart_KDN();
             InitToolTips_KDN();
             WireEvents_KDN();
-            ApplyAdaptiveLayout_KDN();
+            CaptureInitialLayout_KDN();
+        }
+
+        private void CaptureInitialLayout_KDN()
+        {
+            if (layoutCaptured_KDN) return;
+
+            initialClientSize_KDN = ClientSize;
+            initialBounds_KDN.Clear();
+            initialFontSizes_KDN.Clear();
+
+            CaptureControlsRecursive_KDN(this);
+            layoutCaptured_KDN = true;
+        }
+
+        private void CaptureControlsRecursive_KDN(Control parent)
+        {
+            foreach (Control ctrl in parent.Controls)
+            {
+                initialBounds_KDN[ctrl] = ctrl.Bounds;
+                initialFontSizes_KDN[ctrl] = ctrl.Font.Size;
+
+                if (ctrl.HasChildren)
+                    CaptureControlsRecursive_KDN(ctrl);
+            }
+        }
+
+        private void ApplyAutoScale_KDN()
+        {
+            if (!layoutCaptured_KDN || isScaling_KDN) return;
+            if (initialClientSize_KDN.Width <= 0 || initialClientSize_KDN.Height <= 0) return;
+
+            isScaling_KDN = true;
+            try
+            {
+                float scaleX = (float)ClientSize.Width / initialClientSize_KDN.Width;
+                float scaleY = (float)ClientSize.Height / initialClientSize_KDN.Height;
+                float fontScale = Math.Max(0.85F, Math.Min(scaleX, scaleY));
+
+                SuspendLayout();
+                foreach (var pair in initialBounds_KDN)
+                {
+                    Control ctrl = pair.Key;
+                    if (ctrl.IsDisposed) continue;
+
+                    Rectangle baseRect = pair.Value;
+                    int x = (int)Math.Round(baseRect.X * scaleX);
+                    int y = (int)Math.Round(baseRect.Y * scaleY);
+                    int w = Math.Max(24, (int)Math.Round(baseRect.Width * scaleX));
+                    int h = Math.Max(20, (int)Math.Round(baseRect.Height * scaleY));
+
+                    ctrl.Bounds = new Rectangle(x, y, w, h);
+
+                    if (initialFontSizes_KDN.TryGetValue(ctrl, out float baseFontSize))
+                    {
+                        float newSize = Math.Max(7.5F, baseFontSize * fontScale);
+                        if (Math.Abs(ctrl.Font.Size - newSize) > 0.25F)
+                            ctrl.Font = new Font(ctrl.Font.FontFamily, newSize, ctrl.Font.Style);
+                    }
+                }
+                ResumeLayout(true);
+                UpdateRowNumbers_KDN();
+            }
+            finally
+            {
+                isScaling_KDN = false;
+            }
         }
 
         private void InitToolTips_KDN()
@@ -63,8 +138,8 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
 
             toolTip_KDN.SetToolTip(buttonOpen_KDN, "Открыть CSV-файл каталога видеоклипов");
             toolTip_KDN.SetToolTip(buttonSave_KDN, "Сохранить текущую таблицу в CSV-файл");
-            toolTip_KDN.SetToolTip(buttonSpravka_KDN, "О программе");
-            toolTip_KDN.SetToolTip(buttonRuk_KDN, "Краткое руководство пользователя");
+            toolTip_KDN.SetToolTip(buttonSpravka_KDN, "О программе (FormAbout)");
+            toolTip_KDN.SetToolTip(buttonRuk_KDN, "Краткое руководство пользователя (FormRukovodstvo)");
             toolTip_KDN.SetToolTip(buttonPoisk_KDN, "Найти записи по тексту из поля поиска");
             toolTip_KDN.SetToolTip(buttonSortirovkaUp_KDN, "Сортировать по возрастанию выбранного столбца");
             toolTip_KDN.SetToolTip(buttonSortirovkaDown_KDN, "Сортировать по убыванию выбранного столбца");
@@ -169,22 +244,22 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
             buttonGraphic_KDN.Click -= buttonGraphic_KDN_Click;
             buttonGraphic_KDN.Click += buttonGraphic_KDN_Click;
 
+            Load -= Form_KDN_Load;
+            Load += Form_KDN_Load;
+
             Resize -= Form_KDN_Resize;
             Resize += Form_KDN_Resize;
         }
 
-        private void Form_KDN_Resize(object? sender, EventArgs e)
+        private void Form_KDN_Load(object? sender, EventArgs e)
         {
-            ApplyAdaptiveLayout_KDN();
+            CaptureInitialLayout_KDN();
         }
 
-        private void ApplyAdaptiveLayout_KDN()
+        private void Form_KDN_Resize(object? sender, EventArgs e)
         {
-            MinimumSize = new Size(1024, 620);
-
-            dataGridViewTablica_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            groupBoxStatistika_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            chartGraphic_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            if (WindowState == FormWindowState.Minimized) return;
+            ApplyAutoScale_KDN();
         }
 
         private void buttonOpen_KDN_Click(object? sender, EventArgs e)
