@@ -4,6 +4,8 @@ using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
+using Tyuiu.KortelyovDN.Sprint6.Task7.V14;
 using Tyuiu.KortelyovDN.Sprint7.Project.V9.Lib;
 
 namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
@@ -40,15 +42,64 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
             dataGridViewTablica_KDN.RowHeadersVisible = true;
             dataGridViewTablica_KDN.RowHeadersWidth = 56;
             dataGridViewTablica_KDN.RowHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewTablica_KDN.RowHeadersDefaultCellStyle.Padding = new Padding(0, 0, 6, 0);
             dataGridViewTablica_KDN.RowsAdded += (_, __) => UpdateRowNumbers_KDN();
             dataGridViewTablica_KDN.RowsRemoved += (_, __) => UpdateRowNumbers_KDN();
             dataGridViewTablica_KDN.RowPostPaint += dataGridViewTablica_KDN_RowPostPaint;
 
             FillColumnFilter_KDN(DefaultColumns_KDN);
             InitStatsLabels_KDN();
+            InitChart_KDN();
+            InitToolTips_KDN();
             WireEvents_KDN();
             ApplyAdaptiveLayout_KDN();
+        }
+
+        private void InitToolTips_KDN()
+        {
+            toolTip_KDN.AutoPopDelay = 8000;
+            toolTip_KDN.InitialDelay = 400;
+            toolTip_KDN.ReshowDelay = 150;
+            toolTip_KDN.ShowAlways = true;
+
+            toolTip_KDN.SetToolTip(buttonOpen_KDN, "Открыть CSV-файл каталога видеоклипов");
+            toolTip_KDN.SetToolTip(buttonSave_KDN, "Сохранить текущую таблицу в CSV-файл");
+            toolTip_KDN.SetToolTip(buttonSpravka_KDN, "О программе");
+            toolTip_KDN.SetToolTip(buttonRuk_KDN, "Краткое руководство пользователя");
+            toolTip_KDN.SetToolTip(buttonPoisk_KDN, "Найти записи по тексту из поля поиска");
+            toolTip_KDN.SetToolTip(buttonSortirovkaUp_KDN, "Сортировать по возрастанию выбранного столбца");
+            toolTip_KDN.SetToolTip(buttonSortirovkaDown_KDN, "Сортировать по убыванию выбранного столбца");
+            toolTip_KDN.SetToolTip(buttonEdit_KDN, "Переключить режим редактирования таблицы");
+            toolTip_KDN.SetToolTip(buttonData_KDN, "Рассчитать статистику по столбцу «Стоимость»");
+            toolTip_KDN.SetToolTip(buttonGraphic_KDN, "Построить график количества клипов по темам");
+        }
+
+        private void InitChart_KDN()
+        {
+            chartGraphic_KDN.Legends.Clear();
+            if (chartGraphic_KDN.ChartAreas.Count == 0)
+                chartGraphic_KDN.ChartAreas.Add(new ChartArea("Area1"));
+
+            ChartArea area = chartGraphic_KDN.ChartAreas[0];
+            area.AxisX.CustomLabels.Clear();
+            area.AxisX.Interval = 1;
+            area.AxisX.IsMarginVisible = true;
+            area.AxisX.MajorGrid.Enabled = false;
+            area.AxisX.LabelStyle.Enabled = true;
+            area.AxisX.LabelStyle.Interval = 1;
+            area.AxisX.LabelStyle.IsStaggered = true;
+            area.AxisX.LabelStyle.Angle = 0;
+
+            area.AxisY.MajorGrid.Enabled = true;
+            area.AxisY.MajorGrid.LineColor = Color.Gainsboro;
+            area.AxisY.Minimum = 0;
+
+            if (chartGraphic_KDN.Series.Count == 0)
+                chartGraphic_KDN.Series.Add(new Series("Genres"));
+
+            Series s = chartGraphic_KDN.Series[0];
+            s.ChartType = SeriesChartType.Column;
+            s.IsValueShownAsLabel = true;
+            s.LabelFormat = "0";
         }
 
         private void InitStatsLabels_KDN()
@@ -94,6 +145,9 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
             buttonSpravka_KDN.Click -= buttonSpravka_KDN_Click;
             buttonSpravka_KDN.Click += buttonSpravka_KDN_Click;
 
+            buttonRuk_KDN.Click -= buttonRuk_KDN_Click;
+            buttonRuk_KDN.Click += buttonRuk_KDN_Click;
+
             buttonPoisk_KDN.Click -= buttonPoisk_KDN_Click;
             buttonPoisk_KDN.Click += buttonPoisk_KDN_Click;
 
@@ -130,6 +184,7 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
 
             dataGridViewTablica_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             groupBoxStatistika_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            chartGraphic_KDN.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
         }
 
         private void buttonOpen_KDN_Click(object? sender, EventArgs e)
@@ -182,12 +237,14 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
 
         private void buttonSpravka_KDN_Click(object? sender, EventArgs e)
         {
-            MessageBox.Show(
-                "Каталог видеоклипов — Вариант 9\nКортелёв Д.Н., ПИНб-26-1",
-                "Справка",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-            );
+            using var formAbout = new FormAbout();
+            formAbout.ShowDialog(this);
+        }
+
+        private void buttonRuk_KDN_Click(object? sender, EventArgs e)
+        {
+            using var formRukovodstvo = new FormRukovodstvo();
+            formRukovodstvo.ShowDialog(this);
         }
 
         private void buttonPoisk_KDN_Click(object? sender, EventArgs e)
@@ -311,7 +368,42 @@ namespace Tyuiu.KortelyovDN.Sprint7.Project.V9
 
         private void buttonGraphic_KDN_Click(object? sender, EventArgs e)
         {
-            // Блок графика временно убран
+            int rows = dataGridViewTablica_KDN.Rows.Count;
+            if (dataGridViewTablica_KDN.AllowUserToAddRows && rows > 0) rows--;
+            if (dataGridViewTablica_KDN.Columns.Count <= 3 || rows == 0) return;
+
+            int genreCol = FindColumnIndex_KDN("Тема", 3);
+            var counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
+            for (int r = 0; r < rows; r++)
+            {
+                string genre = (Convert.ToString(dataGridViewTablica_KDN.Rows[r].Cells[genreCol].Value) ?? "").Trim();
+                if (string.IsNullOrEmpty(genre)) continue;
+                counts[genre] = counts.TryGetValue(genre, out int n) ? n + 1 : 1;
+            }
+
+            InitChart_KDN();
+            Series series = chartGraphic_KDN.Series[0];
+            series.Points.Clear();
+
+            var ordered = new List<KeyValuePair<string, int>>(counts);
+            ordered.Sort((a, b) => b.Value.CompareTo(a.Value));
+
+            for (int i = 0; i < ordered.Count; i++)
+            {
+                int idx = series.Points.AddXY(i + 1, ordered[i].Value);
+                series.Points[idx].AxisLabel = ordered[i].Key;
+            }
+
+            ChartArea area = chartGraphic_KDN.ChartAreas[0];
+            area.AxisX.Minimum = 0;
+            area.AxisX.Maximum = ordered.Count + 1;
+            area.AxisX.LabelStyle.IsStaggered = ordered.Count <= 8;
+            area.AxisX.LabelStyle.Angle = ordered.Count > 8 ? -35 : 0;
+
+            chartGraphic_KDN.Visible = true;
+            chartGraphic_KDN.BringToFront();
+            chartGraphic_KDN.Refresh();
         }
 
         private int FindColumnIndex_KDN(string headerName, int fallback)

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form_KDN));
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
@@ -35,6 +36,7 @@
             buttonSpravka_KDN = new Button();
             buttonOpen_KDN = new Button();
             groupBox1 = new GroupBox();
+            buttonRuk_KDN = new Button();
             buttonSave_KDN = new Button();
             buttonGraphic_KDN = new Button();
             groupBox2 = new GroupBox();
@@ -56,6 +58,7 @@
             dataGridViewTablica_KDN = new DataGridView();
             openFileDialog_KDN = new OpenFileDialog();
             saveFileDialog_KDN = new SaveFileDialog();
+            toolTip_KDN = new ToolTip(components);
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBoxStatistika_KDN.SuspendLayout();
@@ -90,6 +93,7 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(buttonRuk_KDN);
             groupBox1.Controls.Add(buttonSave_KDN);
             groupBox1.Controls.Add(buttonSpravka_KDN);
             groupBox1.Controls.Add(buttonOpen_KDN);
@@ -98,6 +102,15 @@
             groupBox1.Size = new Size(1878, 103);
             groupBox1.TabIndex = 2;
             groupBox1.TabStop = false;
+            // 
+            // buttonRuk_KDN
+            // 
+            buttonRuk_KDN.Location = new Point(116, 16);
+            buttonRuk_KDN.Name = "buttonRuk_KDN";
+            buttonRuk_KDN.Size = new Size(120, 35);
+            buttonRuk_KDN.TabIndex = 3;
+            buttonRuk_KDN.Text = "Помощь";
+            buttonRuk_KDN.UseVisualStyleBackColor = true;
             // 
             // buttonSave_KDN
             // 
@@ -402,5 +415,7 @@
         private DataGridView dataGridViewTablica_KDN;
         private OpenFileDialog openFileDialog_KDN;
         private SaveFileDialog saveFileDialog_KDN;
+        private Button buttonRuk_KDN;
+        private ToolTip toolTip_KDN;
     }
 }
